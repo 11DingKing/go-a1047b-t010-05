@@ -64,6 +64,7 @@ func (s *Scheduler) Stop() {
 }
 
 func (s *Scheduler) loop() {
+	defer close(s.done)
 	ticker := time.NewTicker(s.interval)
 	for {
 		select {
