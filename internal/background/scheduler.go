@@ -71,6 +71,7 @@ func (s *Scheduler) loop() {
 			s.Tick(context.Background())
 		case <-s.stop:
 			ticker.Stop()
+			close(s.done)
 			return
 		}
 	}
